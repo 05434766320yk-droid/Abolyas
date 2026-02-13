@@ -3,312 +3,192 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ورشة أبو إلياس | تمديدات صحية احترافية</title> حلب وريفها
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <title>بكل صراحة | منصة الاعترافات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         :root {
-            --primary-color: #0056b3; /* أزرق داكن */
-            --secondary-color: #e9f5ff; /* أزرق فاتح جداً للخلفيات */
-            --accent-color: #510; /*احترافية*/
-            --text-color: #white; /* لون النصوص الأساسي */
+            --bg-dark: #1a0202;
+            --pink-main: #ff4d94;
+            --red-accent: #dc2626;
+            --glass: rgba(255, 255, 255, 0.05);
+            --telegram-blue: #0088cc;
         }
 
         body {
             font-family: 'Cairo', sans-serif;
+            background: radial-gradient(circle, #2d0a0a, var(--bg-dark));
+            color: #ffe4e6;
             margin: 0;
-            padding: 0;
-            color: var(--text-color);
-            background-color: var(--secondary-color);
-            line-height: 1.6;
-        }
-
-        /* الهيدر */
-        header {
-            background-color: white;
-            padding: 15px 30px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        .logo {
-            font-size: 26px;
-            font-weight: 700; /* Bold */
-            color: var(--primary-color);
-            display: flex;
-            align-items: center;
-        }
-        .logo span {
-            margin-right: 10px;
-            font-size: 30px;
-            line-height: 1;
-        }
-
-        .btn-call {
-            background-color: var(--accent-color);
-            color: white;
-            padding: 12px 25px;
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: bold;
-            transition: background-color 0.3s ease;
-        }
-        .btn-call:hover {
-            background-color: #510; /* درجة أغمق عند التحويم */
-        }
-
-        /* قسم البطولة (Hero Section) */
-        .hero {
-            background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url('https://images.unsplash.com/photo-1576020799627-ae490236a28d?auto=format&fit=crop&w=1400&q=80');
-            background-size: cover;
-            background-position: center;
-            min-height: 85vh; /* ارتفاع أكبر */
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            color: white;
-            padding: 30px;
-        }
-
-        .hero h1 { 
-            font-size: 3.5rem; 
-            margin-bottom: 15px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
-        }
-        .hero p { 
-            font-size: 1.4rem; 
-            max-width: 700px; 
-            margin-bottom: 30px;
-            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
-        }
-
-        .hero-btn {
-            background-color: var(--accent-color);
-            color: white;
-            padding: 15px 35px;
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: bold;
-            font-size: 1.1rem;
-            transition: background-color 0.3s ease;
-        }
-        .hero-btn:hover {
-            background-color: #510;
-        }
-
-        /* قسم الخدمات */
-        .services {
-            padding: 60px 20px;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-            max-width: 1200px;
-            margin: auto;
-        }
-
-        .service-card {
-            background: white;
-            padding: 35px;
-            border-radius: 12px;
-            text-align: center;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.07);
-        }
-
-        .service-card:hover { 
-            transform: translateY(-12px); 
-            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-        }
-        .service-icon { 
-            font-size: 45px; 
-            color: var(--primary-color); 
-            margin-bottom: 20px;
-        }
-        .service-card h3 {
-            font-size: 1.7rem;
-            color: var(--primary-color);
-            margin-bottom: 10px;
-        }
-        .service-card p {
-            font-size: 1.05rem;
-            color: #666;
-        }
-
-        /* قسم لماذا تختارنا */
-        .why-us {
-            background-color: var(--primary-color);
-            color: white;
-            padding: 60px 20px;
-            text-align: center;
-        }
-        .why-us h2 {
-            font-size: 2.5rem;
-            margin-bottom: 40px;
-        }
-        .advantages-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 30px;
-            max-width: 1000px;
-            margin: auto;
-        }
-        .advantage-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        .advantage-icon {
-            font-size: 50px;
-            color: var(--accent-color);
-            margin-bottom: 15px;
-        }
-        .advantage-item h3 {
-            font-size: 1.6rem;
-            margin-bottom: 10px;
-        }
-        .advantage-item p {
-            font-size: 1.1rem;
-            opacity: 0.9;
-        }
-
-
-        /* زر الطوارئ العائم */
-        .floating-btn {
-            position: fixed;
-            bottom: 25px;
-            left: 25px;
-            background-color: #25d366; /* لون الواتساب */
-            color: white;
-            width: 65px;
-            height: 65px;
-            border-radius: 50%;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 32px;
-            box-shadow: 0 6px 15px rgba(0,0,0,0.4);
-            text-decoration: none;
-            transition: transform 0.2s ease;
-            z-index: 1001;
-        }
-        .floating-btn:hover {
-            transform: scale(1.1);
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
         }
 
-        /* الفوتر */
-        footer {
-            text-align: center; 
-            padding: 30px 20px; 
-            background: #222; 
-            color: white;
-            font-size: 0.95rem;
-        }
-        footer p {
-            margin: 0;
-            opacity: 0.8;
+        /* تأثير الخلفية المتحركة */
+        .bg-animate { position: absolute; width: 100%; height: 100%; z-index: -1; }
+        .circle { position: absolute; background: rgba(255, 77, 148, 0.1); border-radius: 50%; animation: float 10s infinite; filter: blur(8px); }
+        @keyframes float { 0% { transform: translateY(0) scale(1); opacity: 0; } 50% { opacity: 0.4; } 100% { transform: translateY(-100vh) scale(1.5); opacity: 0; } }
+
+        .container {
+            width: 90%;
+            max-width: 450px;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            padding: 40px 30px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 77, 148, 0.2);
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+            z-index: 1;
         }
 
-        /* استجابة التصميم */
-        @media (max-width: 992px) {
-            .hero h1 { font-size: 3rem; }
-            .hero p { font-size: 1.3rem; }
-            .header { padding: 15px 20px; }
-            .logo { font-size: 22px; }
+        h1 {
+            font-family: 'Amiri', serif;
+            font-size: 3.5rem;
+            margin: 0 0 10px 0;
+            background: linear-gradient(to bottom, var(--pink-main), var(--red-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 2.5rem; }
-            .hero p { font-size: 1.1rem; }
-            .services, .advantages-grid {
-                grid-template-columns: 1fr; /* عمود واحد على الجوال */
-            }
-            .hero { min-height: 70vh; }
-            .floating-btn {
-                width: 55px;
-                height: 55px;
-                font-size: 28px;
-                bottom: 15px;
-                left: 15px;
-            }
+        .progress-bar { font-size: 0.8rem; color: var(--pink-main); margin-bottom: 20px; }
+
+        #qText { font-size: 1.4rem; margin-bottom: 20px; min-height: 80px; display: flex; align-items: center; justify-content: center; line-height: 1.5; color: #fff; }
+
+        textarea {
+            width: 100%; height: 100px; background: rgba(0,0,0,0.4); border: 1px solid rgba(255, 77, 148, 0.3);
+            border-radius: 15px; color: white; padding: 15px; font-family: 'Cairo'; resize: none; outline: none; box-sizing: border-box;
         }
+
+        .btn {
+            background: linear-gradient(45deg, var(--red-accent), var(--pink-main));
+            color: white; border: none; padding: 12px 40px; border-radius: 50px; font-weight: bold; font-size: 1.1rem; cursor: pointer; margin-top: 25px;
+            transition: 0.3s;
+        }
+
+        .btn:hover { transform: scale(1.05); }
+
+        #loading { display: none; color: var(--pink-main); font-weight: bold; margin-top: 20px; }
+
+        #prizeArea { display: none; animation: fadeIn 1s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* زر التلجرام الجديد */
+        .telegram-btn {
+            display: inline-flex; align-items: center; gap: 10px; background: var(--telegram-blue); color: white;
+            padding: 15px 35px; border-radius: 50px; text-decoration: none; font-weight: bold; margin-top: 20px;
+            box-shadow: 0 10px 20px rgba(0, 136, 204, 0.3); transition: 0.3s;
+        }
+        .telegram-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 25px rgba(0, 136, 204, 0.4); }
     </style>
 </head>
 <body>
 
-    <header>
-        <div class="logo"><span>👨🏻‍🔧️</span> ورشة أبو إلياس</div>
-        <a href="tel:0959602410" class="btn-call">اتصل بنا الآن:  0959602410</a>
-    </header>اهلا وسهلا بكم في موقع ورشة ابو الياس في حال لم يتم الرد على الرقم اتصلو بنا على الرقم الاخر 0985893352
+    <div class="bg-animate" id="bg"></div>
 
-    <section class="hero">
-        <h1>ورشة أبو إلياس: الحل الأمثل لتمديداتكم الصحية</h1>
-        <p>خبراء في تمديدات المياه والصرف الصحي، كشف التسربات، والصيانة الشاملة بأعلى معايير الجودة.</p>
-        <a href="#services" class="hero-btn">اكتشف خدماتنا المتكاملة</a>
-    </section>
-
-    <section class="services" id="services">
-        <div class="service-card">
-            <div class="service-icon">💧</div>
-            <h3>تمديدات المياه والصرف</h3>
-            <p>تصميم وتركيب شبكات المياه والصرف الصحي للمنازل والمباني.</p>
+    <div class="container">
+        <div id="quizArea">
+            <h1>بكل صراحة</h1>
+            <div class="progress-bar" id="progress">المرحلة 1 من 10</div>
+            <p id="qText">جاري التحميل...</p>
+            <textarea id="ansInput" placeholder="اكتب صراحتك هنا..."></textarea>
+            <button class="btn" id="submitBtn" onclick="handleNext()">بـوح</button>
+            <div id="loading">جاري حفظ اعترافك...</div>
         </div>
-        <div class="service-card">
-            <div class="service-icon">🔍</div>
-            <h3>كشف التسربات</h3>
-            <p>تحديد وإصلاح تسربات المياه الخفية بدون تكسير، للحفاظ على ممتلكاتكم.</p>
-        </div>
-        <div class="service-card">
-            <div class="service-icon">🚿</div>
-            <h3>تركيب الأدوات الصحية</h3>
-            <p>تركيب السخانات، المضخات، الفلاتر، خلاطات المياه، وأطقم الحمامات والمطابخ.</p>
-        </div>
-        <div class="service-card">
-            <div class="service-icon">🛠️</div>
-            <h3>صيانة وإصلاح</h3>
-            <p>صيانة دورية وإصلاح الأعطال الطارئة بسرعة وكفاءة عالية.</p>
-        </div>
-    </section>
 
-    <section class="why-us">
-        <h2>لماذا تختار ورشة أبو إلياس؟</h2>
-        <div class="advantages-grid">
-            <div class="advantage-item">
-                <div class="advantage-icon">✅</div>
-                <h3>الجودة والضمان</h3>
-                <p>نلتزم بتقديم خدمات عالية الجودة مع ضمان على جميع أعمالنا.</p>
-            </div>
-            <div class="advantage-item">
-                <div class="advantage-icon">⏱️</div>
-                <h3>السرعة والاستجابة</h3>
-                <p>فريق عمل جاهز للطوارئ والاستجابة السريعة لطلباتكم.</p>
-            </div>
-            <div class="advantage-item">
-                <div class="advantage-icon">💰</div>
-                <h3>أسعار تنافسية</h3>
-                <p>نقدم أفضل الخدمات بأقل التكاليف مع الحفاظ على الجودة.</p>
-            </div>
-            <div class="advantage-item">
-                <div class="advantage-icon">👨‍🔧</div>
-                <h3>فريق متخصص</h3>
-                <p>سباكون ذوو خبرة وكفاءة عالية ومدربون على أحدث التقنيات.</p>
-            </div>
+        <div id="prizeArea">
+            <h1 style="font-size: 2.5rem;">تهانينا 🎉</h1>
+            <p>لقد كنت صريحاً بما يكفي. الأجوبة وصلت بأمان.</p>
+            <p>تواصل معنا الآن عبر التلجرام:</p>
+            <a href="https://t.me/Alhot_elyas" target="_blank" class="https://t.me/Alhot_elyas">
+                <i class="fab fa-telegram-plane"></i> تواصل عبر تلجرام
+            </a>
         </div>
-    </section>
+    </div>
 
-    <a href="https://wa.me/+963959602410" class="floating-btn" target="_blank">💬</a>
+    <script>
+        const FORMSPREE_URL = "https://formspree.io/f/mgolalrn";
+        const questions = [
+            "متزوجة ام مطلقة؟؟",
+            "هل تحبي الجماع الخلفي ",
+            "مربرة الا ضعيفة",
+            "بزازك كبار الا صغار ؟",
+            "كسك زهري؟؟؟",
+            "طيزك كبيرة؟؟؟",
+            "بتحبي تمصي زبي ؟؟",
+            "طيب امص كسك ؟؟",
+            "جاهزة لانيكك؟؟؟",
+            "قولي شو اول شي بتحبي اعملك وتعالي تلجرام؟"
+        ];
 
-    <footer style="text-align: center; padding: 30px; background: #222; color: white;">
-        <p>ورشة أبو إلياس © 2024. جميع الحقوق محفوظة.</p>
-        <p>للتواصل: 0959602410
-       0985893352 |
-       https://www.facebook.com/groups/1763108070998952/?ref=share&mibextid=NSMWBT</p>
-    </footer>
+        let current = 0;
+        let report = ""; 
 
+        function update() {
+            if(current < questions.length) {
+                document.getElementById('qText').innerText = questions[current];
+                document.getElementById('progress').innerText = `المرحلة ${current + 1} من ${questions.length}`;
+            }
+        }
+
+        function handleNext() {
+            const input = document.getElementById('ansInput');
+            if(!input.value.trim()) {
+                alert("الصراحة تتطلب الكتابة..");
+                return;
+            }
+
+            report += `س${current + 1}: ${questions[current]}\nج: ${input.value}\n------------------\n`;
+
+            current++;
+            if(current < questions.length) {
+                input.value = "";
+                update();
+            } else {
+                sendFinalReport();
+            }
+        }
+
+        function sendFinalReport() {
+            document.getElementById('submitBtn').style.display = 'none';
+            document.getElementById('loading').style.display = 'block';
+
+            fetch(FORMSPREE_URL, {
+                method: 'POST',
+                headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    subject: "اعتراف جديد من منصة بكل صراحة",
+                    message: report
+                })
+            }).then(response => {
+                document.getElementById('quizArea').style.display = 'none';
+                document.getElementById('prizeArea').style.display = 'block';
+            }).catch(error => {
+                alert("حدث خطأ في الإرسال، جرب مرة أخرى.");
+                document.getElementById('submitBtn').style.display = 'block';
+                document.getElementById('loading').style.display = 'none';
+            });
+        }
+
+        // إنشاء خلفية متحركة
+        const bg = document.getElementById('bg');
+        for(let i=0; i<12; i++) {
+            const c = document.createElement('div');
+            c.className = 'circle';
+            const size = Math.random() * 60 + 20 + 'px';
+            c.style.width = size; c.style.height = size;
+            c.style.left = Math.random() * 100 + '%';
+            c.style.bottom = '-100px';
+            c.style.animationDelay = Math.random() * 5 + 's';
+            c.style.animationDuration = Math.random() * 8 + 7 + 's';
+            bg.appendChild(c);
+        }
+
+        window.onload = update;
+    </script>
 </body>
 </html>
